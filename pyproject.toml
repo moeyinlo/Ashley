@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ashley"
+version = "0.1.0"
+description = "Export Silver Palace configuration tables and textures from a local installation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "blake3>=1,<2",
+    "cryptography>=43,<50",
+    "grpcio-tools>=1.76,<2",
+    "Pillow>=11,<13",
+    "protobuf>=6.33.5,<8",
+]
+
+[project.optional-dependencies]
+dev = ["pylint==4.2.0", "ruff==0.17.7"]
+
+[project.scripts]
+ashley = "ashley.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "C4", "PIE", "PLE"]
+
+[tool.pylint.main]
+py-version = "3.11"
+source-roots = ["src", "."]
+persistent = false
+extension-pkg-allow-list = ["blake3", "blake3.blake3"]
+
+[tool.pylint.messages_control]
+disable = ["missing-module-docstring", "missing-class-docstring", "missing-function-docstring", "import-outside-toplevel", "too-few-public-methods"]
+
+[tool.pylint.format]
+max-line-length = 100
+
+[tool.pylint.design]
+max-args = 8
+max-positional-arguments = 8
+max-attributes = 16
+max-locals = 25
+max-branches = 20
+max-statements = 100
+max-returns = 8
+max-bool-expr = 6
+
+[tool.pylint.typecheck]
+generated-members = ["FileDescriptorSet"]
