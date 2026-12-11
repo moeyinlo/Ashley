@@ -22,7 +22,7 @@ def main(argv=None):
         ("image", "Export PNG textures"),
     ):
         command = commands.add_parser(name, help=help_text)
-        command.add_argument("game", type=Path, help="Directory containing SilverPalaceClient.exe")
+        command.add_argument("game", type=Path, help="Game installation or resource directory")
         command.add_argument("-o", "--output", type=Path, default=Path("output"))
         command.add_argument("--pattern", action="append", help="Resource path glob, repeatable")
         command.add_argument("--oodle-library", type=Path, help="Compatible Oodle decoder library")

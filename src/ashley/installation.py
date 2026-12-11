@@ -44,8 +44,8 @@ class Installation:
     @classmethod
     def open(cls, directory):
         root = directory.resolve()
-        if not (root / "SilverPalaceClient.exe").is_file():
-            raise FormatError(f"Expected SilverPalaceClient.exe in {root}")
+        if not root.is_dir():
+            raise FormatError(f"Resource directory does not exist: {root}")
         return cls(root)
 
     def containers(self, suffix):
